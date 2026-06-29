@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diário da Ansiedade — 30 Dias de Reconhecimento e Transformação</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vinho:       #7B2D42;
+    --vinho-soft:  #A0475C;
+    --rosa:        #E8B4C0;
+    --rosa-palido: #F5DDE3;
+    --creme:       #FDF6F0;
+    --creme-escuro:#F0E6DC;
+    --sage:        #8FA89A;
+    --sage-light:  #C8D9D0;
+    --texto:       #2C1A22;
+    --texto-leve:  #6B4D58;
+    --branco:      #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--creme);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  /* ── CAPA ── */
+  .capa {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--vinho) 0%, #4A1628 55%, #2C0F1A 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .capa::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(232,180,192,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 20%, rgba(143,168,154,0.10) 0%, transparent 70%);
+  }
+
+  .capa-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 32px;
+    position: relative;
+  }
+
+  .capa-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 10vw, 88px);
+    font-weight: 300;
+    color: var(--branco);
+    line-height: 1;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .capa-titulo em {
+    font-style: italic;
+    color: var(--rosa);
+    display: block;
+    font-size: clamp(36px, 7vw, 64px);
+  }
+
+  .capa-subtitulo {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1.5px;
+    margin-top: 24px;
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .capa-ornamento {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent, var(--rosa), transparent);
+    margin: 0 auto 56px;
+    position: relative;
+  }
+
+  .btn-comecar {
+    background: transparent;
+    border: 1px solid rgba(232,180,192,0.5);
+    color: var(--rosa);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 40px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .btn-comecar:hover {
+    background: rgba(232,180,192,0.1);
+    border-color: var(--rosa);
+  }
+
+  /* ── NAVEGAÇÃO ── */
+  .nav {
+    display: none;
+    background: var(--branco);
+    border-bottom: 1px solid var(--creme-escuro);
+    padding: 16px 24px;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav.visivel { display: flex; }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--vinho);
+    font-style: italic;
+  }
+
+  .nav-progresso {
+    font-size: 12px;
+    color: var(--texto-leve);
+    font-weight: 400;
+  }
+
+  .nav-barra {
+    height: 2px;
+    background: var(--creme-escuro);
+    position: relative;
+  }
+
+  .nav-barra-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--vinho-soft), var(--rosa));
+    transition: width 0.5s ease;
+  }
+
+  /* ── INTRODUÇÃO ── */
+  .secao {
+    display: none;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+
+  .secao.ativa { display: block; }
+
+  .secao-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 16px;
+  }
+
+  .secao-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 48px);
+    font-weight: 300;
+    color: var(--vinho);
+    line-height: 1.15;
+    margin-bottom: 32px;
+  }
+
+  .secao-titulo em { font-style: italic; }
+
+  .secao-corpo {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--texto-leve);
+    font-weight: 300;
+  }
+
+  .secao-corpo p { margin-bottom: 20px; }
+
+  .secao-corpo strong {
+    color: var(--vinho);
+    font-weight: 500;
+  }
+
+  .divisor {
+    width: 40px;
+    height: 1px;
+    background: var(--rosa);
+    margin: 40px 0;
+  }
+
+  /* ── DIA ── */
+  .dia-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .dia-numero {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 300;
+    color: var(--rosa-palido);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .dia-info { flex: 1; }
+
+  .dia-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+  }
+
+  .dia-tema {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--vinho);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* Pergunta */
+  .bloco-pergunta {
+    background: var(--branco);
+    border-left: 3px solid var(--vinho-soft);
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .bloco-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--vinho-soft);
+    margin-bottom: 12px;
+  }
+
+  .bloco-pergunta p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--texto);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* Área de resposta */
+  .area-resposta {
+    background: var(--branco);
+    border: 1px solid var(--creme-escuro);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 24px;
+  }
+
+  .area-resposta textarea {
+    width: 100%;
+    min-height: 120px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--texto);
+    line-height: 1.7;
+    padding: 16px;
+    background: transparent;
+    placeholder-color: var(--rosa);
+  }
+
+  .area-resposta textarea::placeholder {
+    color: var(--rosa);
+    font-style: italic;
+  }
+
+  /* Atividade */
+  .bloco-atividade {
+    background: linear-gradient(135deg, var(--rosa-palido) 0%, var(--creme-escuro) 100%);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+  }
+
+  .bloco-atividade .bloco-label { color: var(--sage); }
+
+  .bloco-atividade p {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--texto-leve);
+    font-weight: 300;
+    margin-bottom: 16px;
+  }
+
+  .bloco-atividade p:last-child { margin-bottom: 0; }
+
+  .bloco-atividade strong { color: var(--vinho); font-weight: 500; }
+
+  /* Área de atividade */
+  .area-atividade {
+    background: rgba(255,255,255,0.7);
+    border: 1px dashed var(--rosa);
+    border-radius: 8px;
+    min-height: 100px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+
+  .area-atividade textarea {
+    width: 100%;
+    min-height: 80px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--texto);
+    line-height: 1.7;
+    background: transparent;
+  }
+
+  .area-atividade textarea::placeholder {
+    color: var(--rosa);
+    font-style: italic;
+    font-size: 13px;
+  }
+
+  /* Revisão semanal */
+  .revisao-card {
+    background: var(--vinho);
+    border-radius: 16px;
+    padding: 40px 32px;
+    margin-bottom: 32px;
+    color: var(--branco);
+  }
+
+  .revisao-card .secao-label { color: var(--rosa); }
+
+  .revisao-card .secao-titulo {
+    color: var(--branco);
+    font-size: 32px;
+    margin-bottom: 24px;
+  }
+
+  .revisao-pergunta {
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .revisao-pergunta p {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .revisao-pergunta textarea {
+    width: 100%;
+    min-height: 60px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px;
+    color: var(--branco);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    padding: 10px 14px;
+    resize: vertical;
+    outline: none;
+  }
+
+  .revisao-pergunta textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+    font-style: italic;
+  }
+
+  /* Navegação entre dias */
+  .nav-dias {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--creme-escuro);
+  }
+
+  .btn-nav {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: 1px solid var(--rosa);
+    background: transparent;
+    color: var(--vinho);
+    cursor: pointer;
+    transition: all 0.25s;
+    border-radius: 2px;
+  }
+
+  .btn-nav:hover { background: var(--rosa-palido); }
+
+  .btn-nav.primario {
+    background: var(--vinho);
+    border-color: var(--vinho);
+    color: var(--branco);
+  }
+
+  .btn-nav.primario:hover { background: var(--vinho-soft); }
+
+  .btn-nav:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  /* Seletor de dias */
+  .grade-dias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 8px;
+    margin-bottom: 48px;
+  }
+
+  .btn-dia {
+    aspect-ratio: 1;
+    border: 1px solid var(--creme-escuro);
+    background: var(--branco);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--texto-leve);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .btn-dia:hover { border-color: var(--rosa); color: var(--vinho); }
+
+  .btn-dia.ativo {
+    background: var(--vinho);
+    border-color: var(--vinho);
+    color: var(--branco);
+  }
+
+  .btn-dia.completo {
+    background: var(--rosa-palido);
+    border-color: var(--rosa);
+    color: var(--vinho);
+  }
+
+  .btn-dia .check {
+    font-size: 8px;
+    color: var(--sage);
+  }
+
+  .btn-dia.completo .check { color: var(--vinho-soft); }
+
+  /* Reflexão final */
+  .reflexao-final {
+    background: linear-gradient(160deg, var(--vinho) 0%, #4A1628 100%);
+    border-radius: 20px;
+    padding: 56px 40px;
+    color: var(--branco);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .reflexao-final .secao-label { color: var(--rosa); text-align: center; }
+
+  .reflexao-final .secao-titulo {
+    color: var(--branco);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .reflexao-final p {
+    color: rgba(255,255,255,0.7);
+    font-size: 15px;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  /* Capa menu interno */
+  #tela-menu {
+    display: none;
+  }
+
+  .menu-header {
+    background: var(--vinho);
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+
+  .menu-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--branco);
+    font-style: italic;
+    margin-bottom: 8px;
+  }
+
+  .menu-header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  .menu-body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  .menu-secao-titulo {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+  }
+
+  @media (max-width: 480px) {
+    .dia-numero { font-size: 56px; }
+    .bloco-pergunta { padding: 20px; }
+    .bloco-atividade { padding: 20px; }
+    .reflexao-final { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     CAPA
+══════════════════════════════════════════ -->
+<div id="tela-capa">
+  <section class="capa">
+    <p class="capa-badge">Diário Terapêutico</p>
+    <h1 class="capa-titulo">
+      Diário
+      <em>da Ansiedade</em>
+    </h1>
+    <p class="capa-subtitulo">30 Dias de Reconhecimento e Transformação</p>
+    <div class="capa-ornamento"></div>
+    <button class="btn-comecar" onclick="iniciar()">Começar a Jornada</button>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MENU / ÍNDICE
+══════════════════════════════════════════ -->
+<div id="tela-menu">
+  <div class="menu-header">
+    <h2>Diário da Ansiedade</h2>
+    <p>30 dias de reconhecimento e transformação</p>
+  </div>
+
+  <nav class="nav visivel" style="position:relative; top:auto;">
+    <span class="nav-logo">Diário da Ansiedade</span>
+    <span class="nav-progresso" id="progresso-texto">0 de 30 dias</span>
+  </nav>
+  <div class="nav-barra"><div class="nav-barra-fill" id="barra-fill" style="width:0%"></div></div>
+
+  <div class="menu-body">
+    <p class="menu-secao-titulo">Navegue pelo diário</p>
+
+    <div style="margin-bottom:32px;">
+      <button class="btn-nav" onclick="irPara('intro')" style="width:100%; margin-bottom:8px; text-align:left; padding:16px 20px;">
+        📖 &nbsp; Introdução — O que é a Ansiedade
+      </button>
+    </div>
+
+    <p class="menu-secao-titulo" style="margin-bottom:16px;">Dias</p>
+    <div class="grade-dias" id="grade-dias"></div>
+
+    <div style="margin-top:8px;">
+      <button class="btn-nav" onclick="irPara('reflexao')" style="width:100%; text-align:left; padding:16px 20px;">
+        🌸 &nbsp; Reflexão Final
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     INTRODUÇÃO
+══════════════════════════════════════════ -->
+<div id="tela-intro" style="display:none;">
+  <nav class="nav visivel" style="position:sticky; top:0;">
+    <span class="nav-logo">Diário da Ansiedade</span>
+    <button class="btn-nav" style="padding:8px 16px; font-size:11px;" onclick="irPara('menu')">← Índice</button>
+  </nav>
+
+  <section class="secao ativa">
+    <p class="secao-label">Introdução</p>
+    <h2 class="secao-titulo">A ansiedade não é <em>sua inimiga</em></h2>
+
+    <div class="secao-corpo">
+      <p>A ansiedade é um dos estados emocionais mais presentes na vida das mulheres hoje. Ela aparece no corpo, nos pensamentos, nas noites sem sono, na sensação constante de que algo pode dar errado. E quanto mais tentamos ignorá-la ou controlá-la à força, mais ela insiste em aparecer.</p>
+
+      <p>Mas aqui está o que a ciência nos diz: <strong>a ansiedade não é um defeito</strong>. Ela é uma resposta do sistema nervoso que existe para nos proteger. O problema não é a ansiedade em si — é quando ela se torna crônica, desproporcional, e passa a limitar nossa vida.</p>
+
+      <p>Este diário foi criado com base na <strong>Terapia Cognitivo-Comportamental (TCC)</strong> e em princípios da <strong>Terapia de Aceitação e Compromisso (ACT)</strong>, duas das abordagens com maior evidência científica no tratamento da ansiedade. A proposta não é eliminar a ansiedade — é aprender a se relacionar com ela de um jeito diferente.</p>
+    </div>
+
+    <div class="divisor"></div>
+
+    <div class="secao-corpo">
+      <p><strong>Como usar este diário</strong></p>
+      <p>Durante 30 dias, você encontrará uma pergunta reflexiva e uma atividade prática por dia. Reserve de 10 a 15 minutos diários, de preferência sempre no mesmo horário — seja pela manhã, para começar o dia com mais consciência, ou à noite, para processar o que viveu.</p>
+
+      <p>Não existe resposta certa. Escreva o que vier, sem censura. Este é um espaço seguro, só seu.</p>
+
+      <p>A cada sete dias, haverá uma <strong>revisão semanal</strong> — um momento para olhar para trás, perceber padrões e consolidar o que está aprendendo sobre si mesma.</p>
+    </div>
+
+    <div class="nav-dias">
+      <button class="btn-nav" onclick="irPara('menu')">← Índice</button>
+      <button class="btn-nav primario" onclick="irParaDia(1)">Começar pelo Dia 1 →</button>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DIAS (gerado por JS)
+══════════════════════════════════════════ -->
+<div id="tela-dias" style="display:none;">
+  <nav class="nav visivel" style="position:sticky; top:0;">
+    <span class="nav-logo">Diário da Ansiedade</span>
+    <button class="btn-nav" style="padding:8px 16px; font-size:11px;" onclick="irPara('menu')">← Índice</button>
+  </nav>
+  <div class="nav-barra"><div class="nav-barra-fill" id="barra-fill-dia" style="width:0%"></div></div>
+
+  <section class="secao ativa" id="conteudo-dia"></section>
+</div>
+
+<!-- ══════════════════════════════════════════
+     REFLEXÃO FINAL
+══════════════════════════════════════════ -->
+<div id="tela-reflexao" style="display:none;">
+  <nav class="nav visivel" style="position:sticky; top:0;">
+    <span class="nav-logo">Diário da Ansiedade</span>
+    <button class="btn-nav" style="padding:8px 16px; font-size:11px;" onclick="irPara('menu')">← Índice</button>
+  </nav>
+
+  <section class="secao ativa">
+    <div class="reflexao-final">
+      <p class="secao-label">Você chegou até aqui</p>
+      <h2 class="secao-titulo">Reflexão <em>Final</em></h2>
+      <p>Trinta dias de presença, coragem e autoconhecimento. Olhe para trás e reconheça o quanto você avançou nessa relação com a sua ansiedade.</p>
+    </div>
+
+    <div id="perguntas-reflexao"></div>
+
+    <div class="nav-dias">
+      <button class="btn-nav" onclick="irPara('menu')">← Voltar ao Índice</button>
+    </div>
+  </section>
+</div>
+
+
+<script>
+// ══════════════════════════════════════════
+// DADOS DOS 30 DIAS
+// ══════════════════════════════════════════
+const dias = [
+  {
+    tema: "Conhecendo minha ansiedade",
+    pergunta: "Quando a ansiedade chega, onde ela aparece primeiro no seu corpo?",
+    atividade: {
+      instrucao: "Desenhe mentalmente ou descreva seu corpo abaixo. Marque os pontos onde você sente a ansiedade — peito, garganta, estômago, ombros. Dê um nome para cada sensação: aperto, formigamento, peso, calor...",
+      placeholder: "Ex: Sinto um nó no estômago, os ombros ficam tensos, a garganta aperta..."
+    }
+  },
+  {
+    tema: "Meus gatilhos",
+    pergunta: "Quais situações, pessoas ou pensamentos costumam acionar a sua ansiedade?",
+    atividade: {
+      instrucao: "Faça uma lista dos seus principais gatilhos. Não julgue — apenas observe. Depois, olhe para a lista e perceba: existe algum padrão? Há um tema comum entre eles?",
+      placeholder: "Meus gatilhos: situações de incerteza, conflitos, quando preciso esperar uma resposta..."
+    }
+  },
+  {
+    tema: "Como eu reajo",
+    pergunta: "Quando a ansiedade aparece, qual é o seu primeiro impulso — fugir, controlar, paralisar ou buscar reasseguramento?",
+    atividade: {
+      instrucao: "Pense em uma situação recente onde a ansiedade esteve presente. Descreva o que aconteceu, o que você sentiu e o que fez em seguida. Essa reação te ajudou ou te manteve presa no ciclo?",
+      placeholder: "Na situação de... eu senti... e fiz..."
+    }
+  },
+  {
+    tema: "O que a ansiedade protege",
+    pergunta: "Se a sua ansiedade fosse uma voz tentando te proteger, o que ela estaria dizendo? O que ela tem medo de que aconteça?",
+    atividade: {
+      instrucao: "Escreva uma fala da sua ansiedade, em primeira pessoa, como se ela fosse um personagem tentando te guardar de algum perigo. Depois, responda a ela com gentileza.",
+      placeholder: "A ansiedade diria: 'Eu tenho medo de que você...'\nMinha resposta: 'Eu entendo que você está tentando me proteger, mas...'"
+    }
+  },
+  {
+    tema: "Minha linha do tempo",
+    pergunta: "Quando você lembra a primeira vez que sentiu ansiedade intensa? O que estava acontecendo na sua vida naquele momento?",
+    atividade: {
+      instrucao: "Trace uma linha do tempo breve com os momentos em que a ansiedade foi mais presente na sua vida. Não precisa ser exato — confie na sua memória emocional.",
+      placeholder: "Infância: Adolescência: Fase adulta jovem: Hoje:"
+    }
+  },
+  {
+    tema: "O que a ansiedade me custou",
+    pergunta: "Existe algo que você evitou fazer, uma decisão que adiou ou uma experiência que perdeu por causa da ansiedade?",
+    atividade: {
+      instrucao: "Escreva sobre uma coisa que a ansiedade te impediu de fazer ou que te fez adiar. Sem julgamento — com compaixão. Agora pergunte: essa escolha ainda faz sentido hoje?",
+      placeholder: "A ansiedade me impediu de..."
+    }
+  },
+  {
+    tema: "Meu corpo como aliado",
+    pergunta: "O que acontece no seu corpo quando você está calma e segura? Como é essa sensação?",
+    atividade: {
+      instrucao: "Feche os olhos por 2 minutos e traga à memória um momento em que se sentiu completamente tranquila. Onde estava? Com quem? O que estava fazendo? Agora descreva essa sensação em detalhes — ela é o seu ponto de referência de segurança.",
+      placeholder: "Quando estou calma, meu corpo sente..."
+    }
+  },
+  // Revisão Semana 1 (dia 8)
+  {
+    tema: "Revisão — Semana 1",
+    revisao: true,
+    perguntas: [
+      "Qual foi o momento mais desafiador com a ansiedade nessa semana?",
+      "O que aprendi sobre os meus padrões ansiosos?",
+      "Que ferramenta ou percepção desta semana quero carregar para a próxima?"
+    ]
+  },
+  {
+    tema: "Pensamentos automáticos",
+    pergunta: "Quando a ansiedade chega, quais são os pensamentos que aparecem automaticamente — sem que você os convide?",
+    atividade: {
+      instrucao: "Anote de 3 a 5 pensamentos automáticos que surgem quando você está ansiosa. Depois, ao lado de cada um, escreva a pergunta: 'Isso é um fato ou é uma interpretação?'",
+      placeholder: "Pensamento: 'Vou dar tudo errado'\nFato ou interpretação? Interpretação — ainda não aconteceu nada."
+    }
+  },
+  {
+    tema: "Descatastrofizando",
+    pergunta: "Qual é o pior cenário que a sua mente projeta quando a ansiedade está no pico? Esse cenário já se concretizou antes?",
+    atividade: {
+      instrucao: "Escolha um pensamento catastrófico recorrente e faça as três perguntas da TCC: 1) Qual a probabilidade real de isso acontecer? 2) Se acontecer, o que eu faria? 3) Eu já sobrevivi a situações difíceis antes?",
+      placeholder: "Meu pensamento catastrófico: \n1. Probabilidade real: \n2. Se acontecer, eu: \n3. Já superei algo parecido quando:"
+    }
+  },
+  {
+    tema: "O que está no meu controle",
+    pergunta: "Neste momento, o que está dentro do seu controle e o que não está?",
+    atividade: {
+      instrucao: "Faça duas colunas: 'O que posso controlar' e 'O que está fora do meu controle'. Para cada item da segunda coluna, pratique a frase: 'Posso soltar isso porque não está nas minhas mãos.'",
+      placeholder: "Posso controlar: minha resposta, meu comportamento, minha preparação...\nNão posso controlar: o que os outros pensam, o futuro, o passado..."
+    }
+  },
+  {
+    tema: "Minhas âncoras",
+    pergunta: "Quais são as pessoas, lugares, práticas ou objetos que te fazem sentir segura e presente?",
+    atividade: {
+      instrucao: "Crie seu 'mapa de âncoras' — liste tudo que te traz de volta ao momento presente quando a ansiedade tenta te levar para o futuro ou o passado. Guarde essa lista: ela é o seu kit de regulação.",
+      placeholder: "Pessoas que me ancoram: \nLugares: \nPráticas (respiração, movimento, natureza...): \nObjetos ou rituais:"
+    }
+  },
+  {
+    tema: "A ansiedade e as relações",
+    pergunta: "Como a sua ansiedade afeta a forma como você se relaciona com as pessoas que ama?",
+    atividade: {
+      instrucao: "Pense em um relacionamento importante — parceiro(a), filho(a), amiga, mãe. De que forma a ansiedade aparece nessa relação? Ela gera ciúme, necessidade de controle, afastamento, cobranças? Escreva sem julgamento.",
+      placeholder: "Na minha relação com ______, a ansiedade aparece quando..."
+    }
+  },
+  {
+    tema: "Autocompaixão",
+    pergunta: "Se uma amiga te contasse que está sofrendo com a ansiedade exatamente como você está, o que você diria a ela?",
+    atividade: {
+      instrucao: "Escreva uma carta curta para essa amiga imaginária — com todo o cuidado, a compreensão e o encorajamento que você tem para dar. Depois, releia a carta substituindo 'você' por 'eu'. Esse é o tom que você merece usar consigo mesma.",
+      placeholder: "Querida amiga, eu sei que você está passando por um momento difícil..."
+    }
+  },
+  {
+    tema: "O que a ansiedade me ensinou",
+    pergunta: "Olhando para a sua história com a ansiedade, existe algo de valioso que ela te ensinou — sobre você, sobre seus limites, sobre o que importa?",
+    atividade: {
+      instrucao: "Esse exercício é de ressignificação. Não se trata de agradecer pelo sofrimento, mas de reconhecer que toda experiência difícil nos forma. Escreva três coisas que você aprendeu por ter vivido com a ansiedade.",
+      placeholder: "A ansiedade me ensinou: \n1. \n2. \n3."
+    }
+  },
+  // Revisão Semana 2 (dia 16)
+  {
+    tema: "Revisão — Semana 2",
+    revisao: true,
+    perguntas: [
+      "Que padrões de pensamento ansioso estou conseguindo identificar com mais clareza?",
+      "Usei alguma ferramenta de regulação essa semana? Como foi?",
+      "Em que área da minha vida a ansiedade está mais presente agora e por quê?"
+    ]
+  },
+  {
+    tema: "Meu diálogo interno",
+    pergunta: "Como você costuma falar consigo mesma quando comete um erro ou quando a ansiedade te domina? Essa voz é gentil ou cruel?",
+    atividade: {
+      instrucao: "Escreva uma situação recente onde você falhou em algo ou se sentiu sobrecarregada. Primeiro, escreva como você falou consigo mesma. Depois, reescreva o mesmo monólogo com a voz de alguém que te ama e te respeita profundamente.",
+      placeholder: "Como eu me falei: 'Que idiota, por que eu fiz isso...'\nComo eu mereço me falar: 'Você estava sobrecarregada e fez o que podia...'"
+    }
+  },
+  {
+    tema: "Perfeccionismo e ansiedade",
+    pergunta: "Existe uma ligação entre a sua necessidade de fazer tudo certo e a sua ansiedade? Onde o perfeccionismo aparece na sua vida?",
+    atividade: {
+      instrucao: "O perfeccionismo é uma das raízes mais comuns da ansiedade em mulheres. Identifique uma área onde você se cobra de forma excessiva. Escreva: qual seria um padrão 'bom o suficiente' — não perfeito, mas suficiente — para essa área?",
+      placeholder: "Área onde me cobro demais: \nO que seria 'bom o suficiente' aqui:"
+    }
+  },
+  {
+    tema: "Ansiedade e corpo",
+    pergunta: "Você cuida do seu corpo quando está ansiosa — sono, alimentação, movimento? Ou a ansiedade te desconecta do que o corpo precisa?",
+    atividade: {
+      instrucao: "Avalie sua semana em três pilares — sono, alimentação e movimento. Não para julgar, mas para enxergar. Depois escreva uma coisa concreta e pequena que você pode fazer ainda hoje para cuidar do seu corpo.",
+      placeholder: "Sono esta semana: \nAlimentação: \nMovimento: \nUma coisa concreta que posso fazer hoje:"
+    }
+  },
+  {
+    tema: "Ansiedade à noite",
+    pergunta: "O que acontece com a sua mente quando você deita para dormir? A ansiedade costuma aparecer mais à noite?",
+    atividade: {
+      instrucao: "A noite é quando a mente perde a distração do dia e os pensamentos ganham espaço. Crie um ritual de desaceleração: escreva três coisas que aconteceram bem hoje, uma coisa que você encerrou e pode soltar, e uma intenção para amanhã.",
+      placeholder: "Três coisas boas de hoje: \nO que posso soltar agora: \nMinha intenção para amanhã:"
+    }
+  },
+  {
+    tema: "Aceitação",
+    pergunta: "Existe alguma situação em que você está gastando muita energia tentando controlar algo que não está nas suas mãos?",
+    atividade: {
+      instrucao: "A aceitação não é resignação — é reconhecer o que é real para poder agir de onde você realmente tem poder. Escreva sobre essa situação e pratique a frase: 'Eu aceito que não posso controlar ___. O que eu posso fazer é ___.'",
+      placeholder: "Eu aceito que não posso controlar: \nO que eu posso fazer é:"
+    }
+  },
+  {
+    tema: "Valores como bússola",
+    pergunta: "Quando a ansiedade te paralisa, o que você mais sente que está perdendo — conexão, presença, criatividade, liberdade?",
+    atividade: {
+      instrucao: "Identifique seus três valores mais importantes — o que dá sentido à sua vida. Para cada um, escreva como a ansiedade interfere na sua expressão desse valor e uma ação pequena que você pode tomar para viver mais alinhada a ele.",
+      placeholder: "Valor 1: ___ / Como a ansiedade interfere: ___ / Uma ação: ___\nValor 2:\nValor 3:"
+    }
+  },
+  {
+    tema: "Carta para a ansiedade",
+    pergunta: "Se você pudesse falar diretamente com a sua ansiedade — não para guerrear, mas para dialogar — o que você diria a ela?",
+    atividade: {
+      instrucao: "Escreva uma carta para a sua ansiedade. Reconheça que ela esteve com você por muito tempo. Diga o que você aprendeu com ela. E diga também onde você não precisa mais que ela apareça tanto.",
+      placeholder: "Querida Ansiedade, você tem estado comigo há muito tempo..."
+    }
+  },
+  // Revisão Semana 3 (dia 24)
+  {
+    tema: "Revisão — Semana 3",
+    revisao: true,
+    perguntas: [
+      "Como minha relação com a ansiedade mudou ao longo dessas três semanas?",
+      "Qual foi o exercício mais transformador até aqui e por quê?",
+      "O que ainda sinto que precisa de mais atenção e cuidado?"
+    ]
+  },
+  {
+    tema: "Meu plano de regulação",
+    pergunta: "O que já descobriu que funciona para você quando a ansiedade aparece? Respiração, movimento, escrever, ligar para alguém?",
+    atividade: {
+      instrucao: "Construa seu Plano Pessoal de Regulação: o que fazer quando a ansiedade estiver em nível leve (1-3), moderado (4-6) e intenso (7-10). Seja específica — quanto mais concreta a estratégia, mais fácil de acessar no momento de crise.",
+      placeholder: "Nível leve (1-3): Respiro fundo, ouço uma música, saio para caminhar...\nNível moderado (4-6): \nNível intenso (7-10):"
+    }
+  },
+  {
+    tema: "Presença",
+    pergunta: "Quando foi a última vez que você esteve completamente presente — sem a mente no futuro ou no passado?",
+    atividade: {
+      instrucao: "Pratique o exercício 5-4-3-2-1 de ancoragem sensorial agora mesmo: anote 5 coisas que vê, 4 que pode tocar, 3 que ouve, 2 que cheira e 1 que saboreia. Como você se sente depois?",
+      placeholder: "5 coisas que vejo: \n4 que toco: \n3 que ouço: \n2 que cheiro: \n1 que saboreia: \nComo me sinto agora:"
+    }
+  },
+  {
+    tema: "O que eu construí",
+    pergunta: "Neste último mês, quais recursos internos você descobriu ou fortaleceu para lidar com a ansiedade?",
+    atividade: {
+      instrucao: "Faça um inventário da sua força. Liste as habilidades, percepções e ferramentas que você desenvolveu ao longo deste diário. Essa lista é sua — ela foi construída por você, para você.",
+      placeholder: "Recursos que descobri em mim: \nFerramentas que funcionam: \nPercepções que transformaram minha visão:"
+    }
+  },
+  {
+    tema: "Uma nova relação",
+    pergunta: "Como você descreveria sua relação com a ansiedade hoje, comparada com quando começou este diário?",
+    atividade: {
+      instrucao: "Escreva duas versões: 'Antes, quando a ansiedade chegava, eu...' e 'Hoje, quando a ansiedade chega, eu...'. Essa comparação é poderosa — ela mostra que você já está em movimento.",
+      placeholder: "Antes, quando a ansiedade chegava, eu... \n\nHoje, quando a ansiedade chega, eu..."
+    }
+  },
+  {
+    tema: "O que fica",
+    pergunta: "Se você pudesse guardar apenas três aprendizados deste diário para carregar pela vida, quais seriam?",
+    atividade: {
+      instrucao: "Escreva seus três aprendizados mais importantes. Depois, escreva uma frase que resume a sua jornada com a ansiedade neste mês — uma frase que você poderia dizer para si mesma nos momentos difíceis.",
+      placeholder: "Aprendizado 1: \nAprendizado 2: \nAprendizado 3: \n\nMinha frase para os momentos difíceis:"
+    }
+  },
+  // Revisão Semana 4 (dia 32 = dia 30 final)
+  {
+    tema: "Revisão — Semana 4",
+    revisao: true,
+    perguntas: [
+      "O que ficou de mais valioso desses 30 dias?",
+      "Como posso continuar cultivando essa relação mais saudável com a minha ansiedade?",
+      "O que eu diria para uma mulher que está começando essa jornada agora?"
+    ]
+  }
+];
+
+// ══════════════════════════════════════════
+// ESTADO
+// ══════════════════════════════════════════
+let diaAtual = 1;
+
+// Persistência via localStorage — os dados ficam salvos no navegador
+// indefinidamente, mesmo ao fechar o link ou trocar de dia.
+// São apagados apenas se a própria pessoa limpar.
+const STORAGE_KEY = 'diario_ansiedade_respostas';
+
+function carregarRespostas() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch(e) { return {}; }
+}
+
+function salvarResposta(chave, valor) {
+  const respostas = carregarRespostas();
+  respostas[chave] = valor;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(respostas)); } catch(e) {}
+}
+
+// Alias para manter compatibilidade com o restante do código
+const respostas = new Proxy({}, {
+  get(_, prop) { return carregarRespostas()[prop]; },
+  set(_, prop, valor) { salvarResposta(prop, valor); return true; }
+});
+
+// ══════════════════════════════════════════
+// NAVEGAÇÃO
+// ══════════════════════════════════════════
+function esconderTudo() {
+  document.getElementById('tela-capa').style.display = 'none';
+  document.getElementById('tela-menu').style.display = 'none';
+  document.getElementById('tela-intro').style.display = 'none';
+  document.getElementById('tela-dias').style.display = 'none';
+  document.getElementById('tela-reflexao').style.display = 'none';
+}
+
+function iniciar() {
+  esconderTudo();
+  document.getElementById('tela-menu').style.display = 'block';
+  construirGrade();
+  atualizarProgresso();
+}
+
+function irPara(tela) {
+  esconderTudo();
+  if (tela === 'menu') {
+    document.getElementById('tela-menu').style.display = 'block';
+    construirGrade();
+    atualizarProgresso();
+  } else if (tela === 'intro') {
+    document.getElementById('tela-intro').style.display = 'block';
+  } else if (tela === 'reflexao') {
+    document.getElementById('tela-reflexao').style.display = 'block';
+    construirReflexao();
+  }
+  window.scrollTo(0,0);
+}
+
+function irParaDia(num) {
+  diaAtual = num;
+  esconderTudo();
+  document.getElementById('tela-dias').style.display = 'block';
+  renderizarDia(num);
+  atualizarBarraDia(num);
+  window.scrollTo(0,0);
+}
+
+function atualizarProgresso() {
+  const _r = carregarRespostas();
+  const completos = Object.keys(_r).filter(k => k.startsWith('dia-') && !k.includes('-perg') && !k.includes('-ativ') && !k.includes('-r') && _r[k]).length;
+  const pct = Math.round((completos / 30) * 100);
+  const el = document.getElementById('progresso-texto');
+  if (el) el.textContent = completos + ' de 30 dias';
+  const fill = document.getElementById('barra-fill');
+  if (fill) fill.style.width = pct + '%';
+}
+
+function atualizarBarraDia(num) {
+  const pct = Math.round((num / 30) * 100);
+  const fill = document.getElementById('barra-fill-dia');
+  if (fill) fill.style.width = pct + '%';
+}
+
+// ══════════════════════════════════════════
+// GRADE DE DIAS
+// ══════════════════════════════════════════
+function construirGrade() {
+  const grade = document.getElementById('grade-dias');
+  if (!grade) return;
+  grade.innerHTML = '';
+  const _r = carregarRespostas();
+  dias.forEach((d, i) => {
+    const num = i + 1;
+    const btn = document.createElement('button');
+    btn.className = 'btn-dia' + (_r['dia-'+num] ? ' completo' : '') + (num === diaAtual ? ' ativo' : '');
+    btn.innerHTML = num + '<span class="check">' + (_r['dia-'+num] ? '✓' : '') + '</span>';
+    btn.onclick = () => irParaDia(num);
+    grade.appendChild(btn);
+  });
+}
+
+// ══════════════════════════════════════════
+// RENDERIZAR DIA
+// ══════════════════════════════════════════
+function renderizarDia(num) {
+  const d = dias[num - 1];
+  const cont = document.getElementById('conteudo-dia');
+  const chave = 'dia-' + num;
+  const chavePerg = chave + '-perg';
+  const chaveAtiv = chave + '-ativ';
+  const _r = carregarRespostas();
+
+  if (d.revisao) {
+    let html = `
+      <div class="revisao-card">
+        <p class="secao-label">Revisão Semanal · Dia ${num}</p>
+        <h2 class="secao-titulo">${d.tema}</h2>
+    `;
+    d.perguntas.forEach((p, i) => {
+      const chaveR = chave + '-r' + i;
+      html += `
+        <div class="revisao-pergunta">
+          <p>${p}</p>
+          <textarea id="${chaveR}" placeholder="Escreva aqui..." oninput="salvarResposta('${chaveR}', this.value)">${_r[chaveR] || ''}</textarea>
+        </div>
+      `;
+    });
+    html += `</div>`;
+    cont.innerHTML = html + navDias(num);
+    marcarCompleto(num);
+    return;
+  }
+
+  cont.innerHTML = `
+    <div class="dia-header">
+      <div class="dia-numero">${String(num).padStart(2,'0')}</div>
+      <div class="dia-info">
+        <p class="dia-label">Dia ${num} de 30</p>
+        <p class="dia-tema">${d.tema}</p>
+      </div>
+    </div>
+
+    <div class="bloco-pergunta">
+      <p class="bloco-label">Pergunta do Dia</p>
+      <p>${d.pergunta}</p>
+    </div>
+
+    <div class="area-resposta">
+      <textarea id="${chavePerg}" placeholder="Escreva sua resposta aqui..." oninput="salvarResposta('${chavePerg}', this.value)">${_r[chavePerg] || ''}</textarea>
+    </div>
+
+    <div class="bloco-atividade">
+      <p class="bloco-label">Atividade Prática</p>
+      <p>${d.atividade.instrucao}</p>
+      <div class="area-atividade">
+        <textarea id="${chaveAtiv}" placeholder="${d.atividade.placeholder}" oninput="salvarResposta('${chaveAtiv}', this.value)">${_r[chaveAtiv] || ''}</textarea>
+      </div>
+    </div>
+
+    ${navDias(num)}
+  `;
+
+  // Marca completo quando interagir
+  const els = [document.getElementById(chavePerg), document.getElementById(chaveAtiv)];
+  els.forEach(el => {
+    if (el) el.addEventListener('input', () => {
+      salvarResposta(chave, true);
+    });
+  });
+}
+
+function navDias(num) {
+  const anterior = num > 1 ? `<button class="btn-nav" onclick="irParaDia(${num-1})">← Dia ${num-1}</button>` : `<button class="btn-nav" onclick="irPara('intro')">← Introdução</button>`;
+  const proximo = num < 30
+    ? `<button class="btn-nav primario" onclick="irParaDia(${num+1})">Dia ${num+1} →</button>`
+    : `<button class="btn-nav primario" onclick="irPara('reflexao')">Reflexão Final →</button>`;
+  return `<div class="nav-dias">${anterior}${proximo}</div>`;
+}
+
+function marcarCompleto(num) {
+  salvarResposta('dia-' + num, true);
+}
+
+// ══════════════════════════════════════════
+// REFLEXÃO FINAL
+// ══════════════════════════════════════════
+const perguntasFinais = [
+  { p: "Como minha percepção da ansiedade mudou desde o início deste diário?", hint: "Percebo mais gatilhos? Me sinto mais capaz de me regular?" },
+  { p: "Que hábitos ou ferramentas vou continuar usando depois de hoje?", hint: "Respiração, registro de pensamentos, âncoras..." },
+  { p: "Notei mudanças no meu humor ou na forma como lido com situações que antes me paralisavam?", hint: "Reajo com mais calma? Me julgo menos?" },
+  { p: "O que aprendi sobre mim mesma que não sabia antes?", hint: "Sobre meus padrões, minha força, minha compaixão..." },
+  { p: "Como posso continuar cuidando dessa relação com a minha ansiedade?", hint: "Terapia, práticas diárias, grupos de apoio..." }
+];
+
+function construirReflexao() {
+  const cont = document.getElementById('perguntas-reflexao');
+  const _r = carregarRespostas();
+  cont.innerHTML = perguntasFinais.map((item, i) => {
+    const chave = 'reflexao-' + i;
+    return `
+      <div class="bloco-pergunta" style="margin-bottom:16px;">
+        <p class="bloco-label">Pergunta ${i+1}</p>
+        <p>${item.p}</p>
+      </div>
+      <div class="area-resposta" style="margin-bottom:32px;">
+        <textarea placeholder="${item.hint}..." oninput="salvarResposta('${chave}', this.value)">${_r[chave] || ''}</textarea>
+      </div>
+    `;
+  }).join('');
+}
+</script>
+</body>
+</html>
